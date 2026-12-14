@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0a">
+  <title>The Draft Lottery</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="redesign.css">
+  <script src="lottery.js" defer></script>
+  <script src="sounds.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="The Draft Lottery home"><span class="brand-mark">✦</span><span>THE DRAFT<br><b>LOTTERY</b></span></a>
+    <nav class="topbar-nav" aria-label="Lottery sections">
+      <a href="#showcase">THE DRAW</a>
+      <a href="#contenders-title">TEAM ODDS</a>
+      <a href="#board-title">DRAFT BOARD</a>
+    </nav>
+    <button class="text-button" id="settings-button" type="button"><span class="settings-icon" aria-hidden="true">⚙</span> MANAGE TEAMS <span aria-hidden="true">↗</span></button>
+  </header>
+
+  <main class="dashboard">
+    <header class="dashboard-heading">
+      <div><span class="section-kicker">✦ &nbsp; DYNASTY ROOKIE DRAFT</span><h1 id="headline">THE LOTTERY<span>.</span></h1><p>Six teams. Two drawings. One chance at the future.</p></div>
+      <div class="dashboard-tag"><span class="live-dot"></span> THE ROAD TO 1.01</div>
+    </header>
+
+    <div class="lottery-layout">
+      <section class="contenders odds-matrix-panel" id="odds-matrix-section" aria-labelledby="contenders-title">
+        <div class="contenders-heading">
+          <div><span class="section-kicker">LANDING PROBABILITIES</span><h2 id="contenders-title">Odds matrix<span class="accent">.</span></h2></div>
+          <span class="matrix-count">06 TEAMS / 06 PICKS</span>
+        </div>
+        <p class="matrix-intro">The true chance of each team landing at every draft slot.</p>
+        <div class="odds-matrix-wrap">
+          <table class="odds-matrix" aria-label="Team landing odds by draft pick" aria-describedby="odds-matrix-note">
+            <thead>
+              <tr><th scope="col">TEAM / ORDER</th><th scope="col">1.01</th><th scope="col">1.02</th><th scope="col">1.03</th><th scope="col">1.04</th><th scope="col">1.05</th><th scope="col">1.06</th></tr>
+            </thead>
+            <tbody id="odds-matrix"></tbody>
+          </table>
+        </div>
+        <p class="matrix-note" id="odds-matrix-note">Columns total 100% before rounding. Pick 1.02 is conditional on the 1.01 winner; later picks follow the remaining original order.</p>
+      </section>
+
+      <section class="showcase" id="showcase" aria-label="Draft lottery showcase">
+        <div class="showcase-top">
+          <div><span class="section-kicker">LOTTERY CENTRAL &nbsp; / &nbsp; 01</span><h2>The main event<span class="accent">.</span></h2></div>
+          <div class="status"><span class="status-dot"></span><span id="status">AWAITING THE DRAW</span></div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="stage-halo" aria-hidden="true"></div>
+          <div class="stage-corner-label stage-corner-left" aria-hidden="true">THE DRAFT LOTTERY<br>OFFICIAL SHOWCASE</div>
+          <div class="stage-corner-label stage-corner-right" aria-hidden="true">06 TEAMS<br>02 DRAWINGS</div>
+          <div class="stage-inner" aria-live="polite" aria-atomic="true">
+            <div class="stage-label" id="stage-label">THE MOMENT IS ALMOST HERE</div>
+            <div class="stage-number" id="stage-number" aria-hidden="true">✦</div>
+            <div class="stage-team" id="stage-team">Ready for the lottery?</div>
+            <p class="stage-caption" id="stage-caption">Draw the results, then reveal the draft order one pick at a time.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="progress-label"><span id="progress">0 OF 6 PICKS REVEALED</span><div class="progress-track"><div id="progress-bar"></div></div></div>
+          <button class="primary-button" id="action-button" type="button">DRAW THE LOTTERY <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="board-section" id="board-section" aria-labelledby="board-title">
+        <div class="board-heading"><div><span class="section-kicker">THE BIG BOARD &nbsp; / &nbsp; 02</span><h2 id="board-title">Draft order<span class="accent">.</span></h2></div><span>REVEALING 1.06 → 1.01</span></div>
+        <div class="board" id="board" aria-label="Draft order"></div>
+        <div class="board-foot"><span>THE LOTTERY IS JUST THE BEGINNING</span><span>THE FUTURE IS ON THE CLOCK <b>✦</b></span></div>
+      </section>
+    </div>
+    <footer class="dashboard-footer"><span>THE DRAFT LOTTERY <span class="accent">✦</span></span><span>DYNASTY ROOKIE DRAFT</span></footer>
+  </main>
+
+  <dialog id="presentation" class="presentation" aria-labelledby="presentation-title">
+    <div class="presentation-scene">
+      <div class="presentation-orbit orbit-one" aria-hidden="true"></div>
+      <div class="presentation-orbit orbit-two" aria-hidden="true"></div>
+      <div class="presentation-noise" aria-hidden="true"></div>
+      <div class="spotlights" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="stage-beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="presentation-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <header class="presentation-header">
+        <div class="presentation-brand"><span>✦</span> THE DRAFT LOTTERY <small> / THE REVEAL</small></div>
+        <div class="broadcast-tag"><span class="live-dot"></span> DRAFT NIGHT <b> / </b> THE LOTTERY</div>
+        <div class="presentation-controls">
+          <button id="sound-toggle" class="presentation-close sound-toggle" type="button" aria-pressed="true">SOUND ON</button>
+          <button id="leave-presentation" class="presentation-close" type="button">EXIT PRESENTATION <span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="broadcast-layout">
+      <div class="presentation-content">
+        <div class="presentation-kicker"><span class="live-dot"></span> THE OFFICIAL DRAFT LOTTERY <span class="kicker-line"></span> <span id="presentation-round">PICK 06 / 06</span></div>
+        <h2 id="presentation-title" class="presentation-title">THE REVEAL<span>.</span></h2>
+        <p class="presentation-subtitle" id="presentation-subtitle">Six teams. One future. Let's find out who's on the clock.</p>
+        <div class="reveal-card" id="reveal-card">
+          <div class="card-edge-label card-edge-left" aria-hidden="true">THE DRAFT LOTTERY · THE FUTURE STARTS HERE</div>
+          <div class="card-edge-label card-edge-right" aria-hidden="true">THE DRAFT LOTTERY · THE FUTURE STARTS HERE</div>
+          <div class="card-watermark" aria-hidden="true">DRAFT<br>LOTTERY</div>
+          <div class="card-corner corner-top" aria-hidden="true"></div>
+          <div class="card-corner corner-bottom" aria-hidden="true"></div>
+          <div class="card-flare" aria-hidden="true"></div>
+          <div class="reveal-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="card-content">
+            <div class="reveal-overline" id="reveal-overline">UP NEXT</div>
+            <div class="reveal-pick" id="reveal-pick">1.06</div>
+            <div class="card-divider"><span>✦</span></div>
+            <div class="envelope-seal" id="envelope-seal" aria-hidden="true"><span>✦</span><small>OFFICIAL<br>DRAFT PICK</small></div>
+            <div id="reveal-logo" class="reveal-logo"></div>
+            <div class="reveal-team" id="reveal-team">WHO WILL IT BE?</div>
+            <div class="reveal-caption" id="reveal-caption">THE ENVELOPE IS SEALED</div>
+          </div>
+        </div>
+        <section class="finale" id="finale" aria-labelledby="finale-heading" hidden>
+          <div class="finale-heading"><span>THE RESULTS ARE OFFICIAL</span><h3 id="finale-heading">THE DRAFT ORDER<span>.</span></h3><p>Six teams. One future. The stage is set.</p></div>
+          <div class="finale-board" id="finale-board"></div>
+        </section>
+        <div class="announcement" id="announcement" role="status" aria-live="polite"></div>
+        <p id="sound-status" class="sound-status" role="status" aria-live="polite"></p>
+        <button class="presentation-action" id="presentation-action" type="button">REVEAL PICK 1.06 <span aria-hidden="true">→</span></button>
+        <p class="presentation-hint" id="presentation-hint">ONE PICK AT A TIME. THE MOMENT IS YOURS.</p>
+      </div>
+      <aside class="broadcast-board" aria-labelledby="broadcast-board-title">
+        <div class="broadcast-board-header"><span>ODDS FOR THE CURRENT SLOT</span><h3 id="broadcast-board-title">PICK 1.06</h3><p id="presentation-odds-caption">Odds update as each revealed pick narrows the field.</p></div>
+        <div class="presentation-odds" id="presentation-odds" role="list" aria-live="polite"></div>
+        <div class="broadcast-board-footer">PROBABILITIES FROM THE LOTTERY MODEL <span>✦</span></div>
+      </aside>
+      </div>
+      <div class="presentation-bottom">
+        <div class="presentation-count"><span id="presentation-count">01</span> <i>/</i> 06 <small>THE COUNTDOWN</small></div>
+        <div class="presentation-steps" id="presentation-steps" aria-label="Reveal progress"></div>
+        <div class="presentation-footer-note">THE FUTURE IS ON THE CLOCK <span>✦</span></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="details-dialog" aria-labelledby="details-title">
+    <div class="dialog-header"><div><span class="section-kicker">BEHIND THE DRAW</span><h2 id="details-title">Lottery details<span class="accent">.</span></h2></div><button id="close-details" class="close-button" type="button" aria-label="Close lottery details">×</button></div>
+    <p class="dialog-intro">Edit team names and add an optional logo link for each team. Numbers represent the original lottery order. Paste a direct image URL or a path to an image beside this page.</p>
+    <div class="odds-header"><span>TEAM / LOTTERY ORDER</span><span>1.01</span><span>1.02*</span></div>
+    <div id="team-inputs"></div>
+    <p class="odds-note">* The 1.01 winner is removed before the 1.02 draw. The remaining 1.02 weights are scaled proportionally to total 100%. Picks 1.03–1.06 go to the remaining teams in their original order.</p>
+    <div class="dialog-actions"><button class="secondary-button" id="reset-button" type="button">START A NEW LOTTERY</button><button class="primary-button" id="save-button" type="button">SAVE &amp; CLOSE <span aria-hidden="true">→</span></button></div>
+    <p class="reset-note">Starting a new lottery clears the current results. Team names and logo links are kept.</p>
+  </dialog>
+</body>
+</html>
